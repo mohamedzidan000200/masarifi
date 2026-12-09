@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+android/.gradle/
+android/.idea/
+android/local.properties
+android/app/build/
+android/build/
+ios/build/
+ios/Payload/
+ios/*.ipa
+*.log

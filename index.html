@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مصاريفي — متابعة مصاريف البيت</title>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مصاريفي" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" width="26" height="26">
+              <rect x="3" y="6" width="26" height="20" rx="5" stroke="currentColor" stroke-width="2.2" />
+              <path d="M3 12.5H29" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="22.5" cy="19" r="2.2" fill="currentColor" />
+              <path d="M8 19H15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>مصاريفي</h1>
+            <span class="privacy-pill" title="جميع بياناتك محفوظة في متصفح هذا الجهاز فقط ولا تُرسل لأي خادم">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 1.5a4.5 4.5 0 00-4.5 4.5V8H4a2 2 0 00-2 2v6.5A2.5 2.5 0 004.5 19h11a2.5 2.5 0 002.5-2.5V10a2 2 0 00-2-2h-1.5V6A4.5 4.5 0 0010 1.5zm3 6.5V6a3 3 0 10-6 0v2h6z" clip-rule="evenodd" />
+              </svg>
+              محفوظ على جهازك فقط
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- التنقل بين الشهور -->
+          <div class="month-picker" role="group" aria-label="اختيار الشهر">
+            <button type="button" id="prevMonthBtn" class="icon-btn" title="الشهر السابق" aria-label="الشهر السابق">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+            </button>
+            <button type="button" id="currentMonthLabel" class="month-label-btn" title="العودة للشهر الحالي">ديسمبر ٢٠٢٦</button>
+            <button type="button" id="nextMonthBtn" class="icon-btn" title="الشهر التالي" aria-label="الشهر التالي">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+
+          <!-- اختيار العملة -->
+          <div class="currency-switch" role="group" aria-label="اختيار العملة">
+            <button type="button" class="currency-btn" data-currency="EGP">ج.م مصري</button>
+            <button type="button" class="currency-btn" data-currency="SAR">ر.س سعودي</button>
+          </div>
+
+          <!-- أزرار الإجراءات -->
+          <button type="button" id="openBudgetBtn" class="btn btn-soft">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="17" height="17" aria-hidden="true">
+              <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+            </svg>
+            الميزانية
+          </button>
+
+          <button type="button" id="openDataBtn" class="icon-btn-outline" title="النسخ الاحتياطي والبيانات" aria-label="النسخ الاحتياطي والبيانات">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+              <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
+              <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
+            </svg>
+          </button>
+
+          <button type="button" id="openResetPinBtn" class="btn btn-danger-soft" title="تصفير البرنامج بالكامل برقم سري">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 1.5a4.5 4.5 0 00-4.5 4.5V8H4a2 2 0 00-2 2v6.5A2.5 2.5 0 004.5 19h11a2.5 2.5 0 002.5-2.5V10a2 2 0 00-2-2h-1.5V6A4.5 4.5 0 0010 1.5zm3 6.5V6a3 3 0 10-6 0v2h6z" clip-rule="evenodd" />
+            </svg>
+            تصفير
+          </button>
+
+          <button type="button" id="themeToggleBtn" class="icon-btn-outline" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر">
+            <svg id="themeIconSun" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" class="hidden">
+              <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 15a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zM10 7a3 3 0 100 6 3 3 0 000-6zM15.657 5.404a.75.75 0 10-1.06-1.06l-1.061 1.06a.75.75 0 001.06 1.06l1.06-1.06zM6.464 14.596a.75.75 0 10-1.06-1.06l-1.06 1.06a.75.75 0 001.06 1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zM14.596 15.657a.75.75 0 001.06-1.06l-1.06-1.061a.75.75 0 10-1.06 1.06l1.06 1.06zM5.404 6.464a.75.75 0 001.06-1.06l-1.06-1.06a.75.75 0 10-1.061 1.06l1.06 1.06z" />
+            </svg>
+            <svg id="themeIconMoon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+              <path fill-rule="evenodd" d="M7.455 2.004a.75.75 0 01.26.77 7 7 0 009.958 7.967.75.75 0 011.067.853A8.5 8.5 0 116.647 1.921a.75.75 0 01.808.083z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- شريط التنقل الرئيسي -->
+      <nav class="main-nav" aria-label="الأقسام الرئيسية للتطبيق">
+        <button type="button" class="main-nav-tab active" data-main-view="expenses" aria-selected="true">
+          <span aria-hidden="true">🧾</span>
+          <span>المصاريف</span>
+        </button>
+        <button type="button" class="main-nav-tab" data-main-view="general" aria-selected="false">
+          <span aria-hidden="true">💼</span>
+          <span>الوضع المالي العام</span>
+          <span class="nav-balance-pill" id="navGeneralBadge">0 ج.م</span>
+        </button>
+        <button type="button" class="main-nav-tab" data-main-view="savings" aria-selected="false">
+          <span aria-hidden="true">🏦</span>
+          <span>الادخار والاستثمار</span>
+          <span class="nav-balance-pill" id="navSavingsBadge">0 ج.م</span>
+        </button>
+        <button type="button" class="main-nav-tab" data-main-view="debts" aria-selected="false">
+          <span aria-hidden="true">💳</span>
+          <span>الديون الخارجية</span>
+          <span class="nav-balance-pill debt-pill" id="navDebtsBadge">0 ج.م</span>
+        </button>
+      </nav>
+
+      <!-- عرض المصاريف -->
+      <div id="expensesView" class="view-section">
+      <!-- شريط تنبيه الميزانية -->
+      <section id="budgetAlertBanner" class="alert-banner hidden" aria-live="polite"></section>
+
+      <!-- بطاقات الملخص الرئيسية -->
+      <section class="summary-grid" aria-label="ملخص الشهر">
+        <article class="kpi-card kpi-primary">
+          <div class="kpi-header">
+            <span class="kpi-label">إجمالي مصروفات الشهر</span>
+            <span class="kpi-badge" id="txCountBadge">0 مصروف</span>
+          </div>
+          <div class="kpi-value" id="monthlyTotalValue">0 <span class="currency-unit">ج.م</span></div>
+          <div class="kpi-sub" id="dailyAvgText">متوسط يومي: 0 ج.م</div>
+        </article>
+
+        <article class="kpi-card kpi-budget">
+          <div class="kpi-header">
+            <span class="kpi-label">حالة الميزانية</span>
+            <button type="button" id="editBudgetInlineBtn" class="text-link">تعديل الميزانية</button>
+          </div>
+          <div class="kpi-value" id="budgetRemainingValue">—</div>
+          <div class="budget-progress-wrap">
+            <div class="budget-progress-bar">
+              <div class="budget-progress-fill" id="budgetProgressFill" style="width: 0%"></div>
+            </div>
+            <div class="budget-progress-meta">
+              <span id="budgetPercentLabel">0% مستهلك</span>
+              <span id="budgetCapLabel">الحد: غير محدد</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="kpi-card kpi-top">
+          <div class="kpi-header">
+            <span class="kpi-label">أعلى قسم إنفاقاً</span>
+            <span class="kpi-icon-dot" id="topCatDot"></span>
+          </div>
+          <div class="kpi-value kpi-value-sm" id="topCategoryName">لا توجد بيانات بعد</div>
+          <div class="kpi-sub" id="topCategoryDetail">سجّل أول مصروف لتظهر الإحصائيات</div>
+        </article>
+      </section>
+
+      <!-- الشبكة الرئيسية: تسجيل سريع + الرسم البياني -->
+      <section class="dashboard-grid">
+        <!-- تسجيل مصروف سريع -->
+        <div class="card quick-add-card">
+          <div class="card-header">
+            <div>
+              <h2>تسجيل مصروف سريع</h2>
+              <p class="card-subtitle">أدخل المبلغ واختر القسم في ثوانٍ</p>
+            </div>
+          </div>
+
+          <form id="expenseForm" novalidate>
+            <div class="amount-box">
+              <label for="amountInput" class="field-label">المبلغ</label>
+              <div class="amount-input-wrap">
+                <input
+                  type="number"
+                  id="amountInput"
+                  inputmode="decimal"
+                  step="0.01"
+                  min="0.01"
+                  placeholder="0"
+                  required
+                  autocomplete="off"
+                />
+                <span class="amount-currency" id="formCurrencyLabel">ج.م</span>
+              </div>
+              <div class="quick-amounts" aria-label="مبالغ سريعة">
+                <button type="button" class="chip-amount" data-add="20">+20</button>
+                <button type="button" class="chip-amount" data-add="50">+50</button>
+                <button type="button" class="chip-amount" data-add="100">+100</button>
+                <button type="button" class="chip-amount" data-add="200">+200</button>
+                <button type="button" class="chip-amount" data-add="500">+500</button>
+              </div>
+            </div>
+
+            <div class="categories-box">
+              <div class="categories-header">
+                <span class="field-label">القسم</span>
+                <button type="button" id="manageCategoriesBtn" class="text-link">إدارة / حذف الأقسام</button>
+              </div>
+              <div id="categoryGrid" class="category-grid" role="radiogroup" aria-label="اختيار قسم المصروف">
+                <!-- يتم تعبئتها برمجياً -->
+              </div>
+            </div>
+
+            <div class="extra-fields-row">
+              <div class="field-group">
+                <label for="noteInput" class="field-label">سبب المصروف (اختياري)</label>
+                <input type="text" id="noteInput" maxlength="80" placeholder="مثلاً: سوبر ماركت، بنزين..." />
+              </div>
+              <div class="field-group field-date">
+                <label for="dateInput" class="field-label">التاريخ</label>
+                <input type="date" id="dateInput" required />
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 14px;">
+              <label for="detailsInput" class="field-label">تفاصيل إضافية (اختياري)</label>
+              <input type="text" id="detailsInput" maxlength="160" placeholder="مثلاً: أسماء الأصناف، اسم المتجر، تفاصيل الفاتورة..." />
+            </div>
+
+            <p id="formErrorMsg" class="form-error hidden" role="alert"></p>
+
+            <div class="form-submit-row">
+              <button type="submit" id="submitExpenseBtn" class="btn btn-primary btn-block">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                </svg>
+                <span>تسجيل المصروف</span>
+              </button>
+              <button type="button" id="cancelExpenseEditBtn" class="btn btn-soft hidden">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- الرسم البياني: الفلوس راحت فين؟ -->
+        <div class="card chart-card">
+          <div class="card-header chart-header">
+            <div>
+              <h2>الفلوس راحت فين؟</h2>
+              <p class="card-subtitle" id="chartSubtitle">توزيع مصروفات الشهر حسب القسم</p>
+            </div>
+            <div class="segmented-tabs" role="tablist" aria-label="نوع الرسم البياني">
+              <button type="button" class="tab-btn active" data-chart-tab="categories" role="tab" aria-selected="true">الأقسام</button>
+              <button type="button" class="tab-btn" data-chart-tab="daily" role="tab" aria-selected="false">اليومي</button>
+            </div>
+          </div>
+
+          <div id="chartCategoriesView" class="chart-view">
+            <div id="chartEmptyState" class="empty-state hidden">
+              <div class="empty-illustration" aria-hidden="true">📊</div>
+              <h3>لا توجد مصروفات لهذا الشهر بعد</h3>
+              <p>سجّل مصروفك الأول من النموذج المجاور لترى توزيع إنفاقك بالرسم البياني فوراً.</p>
+              <button type="button" id="loadDemoBtn" class="btn btn-soft">تجربة ببيانات افتراضية</button>
+            </div>
+
+            <div id="donutContainer" class="donut-layout">
+              <div class="donut-svg-wrap" id="donutSvgWrap">
+                <!-- رسم الدونات SVG -->
+              </div>
+              <div class="category-breakdown" id="categoryBreakdownList">
+                <!-- تفاصيل كل قسم -->
+              </div>
+            </div>
+          </div>
+
+          <div id="chartDailyView" class="chart-view hidden">
+            <div id="dailyChartWrap" class="daily-chart-wrap">
+              <!-- رسم الأعمدة اليومي SVG -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- سجل المصروفات -->
+      <section class="card transactions-card" aria-label="سجل المصروفات">
+        <div class="card-header transactions-header">
+          <div>
+            <h2>سجل المصروفات</h2>
+            <p class="card-subtitle" id="transactionsSummaryText">جميع مصروفات الشهر المحدد</p>
+          </div>
+          <div class="transactions-filters">
+            <div class="search-wrap">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
+                <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+              </svg>
+              <input type="search" id="searchTxInput" placeholder="ابحث بالملاحظة أو المبلغ..." />
+            </div>
+            <select id="filterCategorySelect" aria-label="تصفية حسب القسم">
+              <option value="all">كل الأقسام</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="transactionsList" class="transactions-list">
+          <!-- قائمة المصروفات -->
+        </div>
+      </section>
+      </div>
+
+      <!-- عرض الادخار والاستثمار -->
+      <div id="savingsView" class="view-section hidden">
+        <!-- بطاقات ملخص الادخار والاستثمار -->
+        <section class="summary-grid" aria-label="ملخص الادخار والاستثمار">
+          <article class="kpi-card kpi-primary">
+            <div class="kpi-header">
+              <span class="kpi-label">إجمالي رصيد الادخار والاستثمار</span>
+              <span class="kpi-badge" id="savingsPotsCountBadge">3 أوعية</span>
+            </div>
+            <div class="kpi-value" id="savingsTotalBalanceValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="savingsTxCountText">0 حركة مسجلة</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">توزيع المحفظة</span>
+              <span class="kpi-badge" id="savingsSplitRatioBadge">ادخار / استثمار</span>
+            </div>
+            <div class="split-values">
+              <div>
+                <span class="split-tag savings">ادخار</span>
+                <strong id="totalSavingsKindValue">0 ج.م</strong>
+              </div>
+              <div>
+                <span class="split-tag investment">استثمار</span>
+                <strong id="totalInvestmentKindValue">0 ج.م</strong>
+              </div>
+            </div>
+            <div class="budget-progress-bar">
+              <div class="budget-progress-fill" id="savingsSplitBar" style="width: 50%; background: #059669;"></div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">حركة الأموال الكلية</span>
+            </div>
+            <div class="flow-stats">
+              <div class="flow-item deposit">
+                <span>إجمالي الإضافات</span>
+                <strong id="totalDepositsValue">+0 ج.م</strong>
+              </div>
+              <div class="flow-item withdraw">
+                <span>إجمالي المسحوبات</span>
+                <strong id="totalWithdrawalsValue">-0 ج.م</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- صناديق وأوعية الادخار والاستثمار -->
+        <section class="card" aria-label="أوعية الادخار والاستثمار">
+          <div class="card-header pots-header">
+            <div>
+              <h2>الأوعية والحسابات</h2>
+              <p class="card-subtitle">اختر أي وعاء للإضافة إليه أو السحب منه بسرعة</p>
+            </div>
+            <button type="button" id="openNewPotBtn" class="btn btn-soft">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="17" height="17" aria-hidden="true">
+                <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+              </svg>
+              وعاء جديد
+            </button>
+          </div>
+          <div id="potsGrid" class="pots-grid">
+            <!-- بطاقات الأوعية -->
+          </div>
+        </section>
+
+        <!-- نموذج الحركة السريعة + الرسم البياني -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>تسجيل إضافة أو سحب</h2>
+                <p class="card-subtitle">حدّث رصيد مدخراتك أو استثماراتك في ثوانٍ</p>
+              </div>
+            </div>
+
+            <form id="savingsForm" novalidate>
+              <div class="op-toggle" role="group" aria-label="نوع العملية">
+                <button type="button" class="op-btn deposit active" data-op="deposit" aria-pressed="true">
+                  <span>＋</span> إضافة (إيداع)
+                </button>
+                <button type="button" class="op-btn withdraw" data-op="withdraw" aria-pressed="false">
+                  <span>−</span> سحب من الرصيد
+                </button>
+              </div>
+
+              <div class="amount-box">
+                <label for="savingsAmountInput" class="field-label">المبلغ</label>
+                <div class="amount-input-wrap">
+                  <input
+                    type="number"
+                    id="savingsAmountInput"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0"
+                    required
+                    autocomplete="off"
+                  />
+                  <span class="amount-currency" id="savingsFormCurrencyLabel">ج.م</span>
+                </div>
+                <div class="quick-amounts" aria-label="مبالغ سريعة للادخار">
+                  <button type="button" class="chip-amount savings-chip" data-add-saving="100">+100</button>
+                  <button type="button" class="chip-amount savings-chip" data-add-saving="500">+500</button>
+                  <button type="button" class="chip-amount savings-chip" data-add-saving="1000">+1000</button>
+                  <button type="button" class="chip-amount savings-chip" data-add-saving="5000">+5000</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="savingsPotSelect" class="field-label">الوعاء / الحساب</label>
+                <select id="savingsPotSelect" class="full-select" required></select>
+                <small class="field-hint" id="selectedPotBalanceHint">الرصيد المتاح: 0 ج.م</small>
+              </div>
+
+              <div class="source-hint-box" id="savingsSourceHintBox">
+                <span id="savingsSourceHintText">سيُخصم المبلغ من الميزانية الرئيسية (المتاح: 0 ج.م)</span>
+                <button type="button" id="goToGeneralFromSavingsBtn" class="text-link">تغذية الرئيسي</button>
+              </div>
+
+              <div class="extra-fields-row">
+                <div class="field-group">
+                  <label for="savingsNoteInput" class="field-label">ملاحظة (اختياري)</label>
+                  <input type="text" id="savingsNoteInput" maxlength="80" placeholder="مثلاً: من الراتب، عائد..." />
+                </div>
+                <div class="field-group field-date">
+                  <label for="savingsDateInput" class="field-label">التاريخ</label>
+                  <input type="date" id="savingsDateInput" required />
+                </div>
+              </div>
+
+              <div id="linkExpenseBox" class="link-expense-box hidden">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="recordAsExpenseCheck" />
+                  <span>تسجيل المبلغ المسحوب كمصروف في مصاريفي أيضاً</span>
+                </label>
+                <div id="linkExpenseCategoryWrap" class="hidden" style="margin-top: 8px;">
+                  <label for="linkExpenseCategorySelect" class="field-label">قسم المصروف</label>
+                  <select id="linkExpenseCategorySelect" class="full-select"></select>
+                </div>
+              </div>
+
+              <p id="savingsFormError" class="form-error hidden" role="alert"></p>
+
+              <button type="submit" id="submitSavingsBtn" class="btn btn-primary btn-block">
+                <span>تأكيد الإضافة</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>توزيع المدخرات والاستثمارات</h2>
+                <p class="card-subtitle">نسبة كل وعاء من إجمالي رصيدك الحالي</p>
+              </div>
+            </div>
+
+            <div id="savingsChartEmpty" class="empty-state hidden">
+              <div class="empty-illustration" aria-hidden="true">🏦</div>
+              <h3>لا يوجد رصيد في المحفظة بعد</h3>
+              <p>أضف أول مبلغ إلى أي وعاء ادخار أو استثمار لمتابعة نمو رصيدك وتوزيعه بالرسم البياني.</p>
+            </div>
+
+            <div id="savingsDonutContainer" class="donut-layout">
+              <div class="donut-svg-wrap" id="savingsDonutSvgWrap"></div>
+              <div class="category-breakdown" id="savingsBreakdownList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- سجل حركات الادخار والاستثمار -->
+        <section class="card transactions-card" aria-label="سجل حركات الادخار والاستثمار">
+          <div class="card-header transactions-header">
+            <div>
+              <h2>سجل حركات الادخار والاستثمار</h2>
+              <p class="card-subtitle" id="savingsHistorySummary">جميع عمليات الإضافة والسحب</p>
+            </div>
+            <div class="transactions-filters">
+              <select id="filterSavingsPotSelect" aria-label="تصفية حسب الوعاء">
+                <option value="all">كل الأوعية</option>
+              </select>
+              <select id="filterSavingsTypeSelect" aria-label="تصفية حسب نوع العملية">
+                <option value="all">الكل (إضافة وسحب)</option>
+                <option value="deposit">الإضافات فقط</option>
+                <option value="withdraw">المسحوبات فقط</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="savingsTransactionsList" class="transactions-list"></div>
+        </section>
+      </div>
+
+      <!-- عرض الوضع المالي العام -->
+      <div id="generalView" class="view-section hidden">
+        <section class="summary-grid summary-grid-4" aria-label="ملخص الوضع المالي العام">
+          <article class="kpi-card kpi-primary">
+            <div class="kpi-header">
+              <span class="kpi-label">الميزانية الرئيسية المتاحة</span>
+              <span class="kpi-badge" id="generalTxCountBadge">0 حركة</span>
+            </div>
+            <div class="kpi-value" id="generalBalanceValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="generalFundedSub">إجمالي ما تم إيداعه: 0 ج.م</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">المخصص لميزانية المصروفات</span>
+              <button type="button" id="generalQuickBudgetBtn" class="text-link">تخصيص الآن</button>
+            </div>
+            <div class="kpi-value" id="generalBudgetAllocatedValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="generalBudgetSub">المصروفات هذا الشهر: 0 ج.م</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">في الادخار والاستثمار</span>
+              <span class="kpi-badge" id="generalNetWorthBadge">الأصول</span>
+            </div>
+            <div class="kpi-value" id="generalSavingsValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="generalCombinedAssetsSub">إجمالي الرئيسي + الاستثمار: 0 ج.م</div>
+          </article>
+
+          <article class="kpi-card kpi-debt-impact">
+            <div class="kpi-header">
+              <span class="kpi-label">الديون الخارجية وصافي الوضع</span>
+              <button type="button" id="generalGoToDebtsBtn" class="text-link">عرض الديون</button>
+            </div>
+            <div class="kpi-value" id="generalDebtsValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="generalNetWorthSub">صافي الوضع المالي: 0 ج.م</div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>إدارة الميزانية الرئيسية</h2>
+                <p class="card-subtitle">ضع الميزانية الرئيسية هنا أو وزّع منها للمصروفات والاستثمار</p>
+              </div>
+            </div>
+
+            <form id="generalForm" novalidate>
+              <div class="gen-op-tabs" role="group" aria-label="نوع العملية في الوضع العام">
+                <button type="button" class="gen-op-btn active" data-gen-op="fund" aria-pressed="true">
+                  ＋ وضع / إضافة للرئيسية
+                </button>
+                <button type="button" class="gen-op-btn" data-gen-op="to_budget" aria-pressed="false">
+                  🧾 إضافة لميزانية المصاريف
+                </button>
+                <button type="button" class="gen-op-btn" data-gen-op="to_investment" aria-pressed="false">
+                  📈 تحويل للاستثمار
+                </button>
+              </div>
+
+              <div class="amount-box">
+                <label for="generalAmountInput" class="field-label">المبلغ</label>
+                <div class="amount-input-wrap">
+                  <input
+                    type="number"
+                    id="generalAmountInput"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0"
+                    required
+                    autocomplete="off"
+                  />
+                  <span class="amount-currency" id="generalFormCurrencyLabel">ج.م</span>
+                </div>
+                <div class="quick-amounts" aria-label="مبالغ سريعة للوضع العام">
+                  <button type="button" class="chip-amount general-chip" data-add-general="500">+500</button>
+                  <button type="button" class="chip-amount general-chip" data-add-general="1000">+1000</button>
+                  <button type="button" class="chip-amount general-chip" data-add-general="5000">+5000</button>
+                  <button type="button" class="chip-amount general-chip" data-add-general="10000">+10000</button>
+                </div>
+              </div>
+
+              <div id="generalIncomeSourceGroup" class="categories-box">
+                <div class="categories-header">
+                  <span class="field-label">مصدر الدخل</span>
+                  <button type="button" id="manageIncomeSourcesBtn" class="text-link">إدارة / حذف المصادر</button>
+                </div>
+                <div id="incomeSourceGrid" class="category-grid" role="radiogroup" aria-label="اختيار مصدر الدخل"></div>
+              </div>
+
+              <div id="generalTargetPotGroup" class="field-group hidden">
+                <label for="generalPotSelect" class="field-label">وعاء الادخار / الاستثمار</label>
+                <select id="generalPotSelect" class="full-select"></select>
+              </div>
+
+              <div class="extra-fields-row">
+                <div class="field-group">
+                  <label for="generalNoteInput" class="field-label">ملاحظة (اختياري)</label>
+                  <input type="text" id="generalNoteInput" maxlength="80" placeholder="مثلاً: راتب الشهر، دخل إضافي..." />
+                </div>
+                <div class="field-group field-date">
+                  <label for="generalDateInput" class="field-label">التاريخ</label>
+                  <input type="date" id="generalDateInput" required />
+                </div>
+              </div>
+
+              <p id="generalFormError" class="form-error hidden" role="alert"></p>
+
+              <button type="submit" id="submitGeneralBtn" class="btn btn-primary btn-block">
+                <span>إضافة للميزانية الرئيسية</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>أين تتوزع أموالك؟</h2>
+                <p class="card-subtitle">توزيع الميزانية الرئيسية وميزانية المصروفات والاستثمار</p>
+              </div>
+            </div>
+
+            <div id="generalChartEmpty" class="empty-state hidden">
+              <div class="empty-illustration" aria-hidden="true">💼</div>
+              <h3>ضع ميزانيتك الرئيسية لتبدأ</h3>
+              <p>أدخل رصيد الميزانية الرئيسية من النموذج المجاور لتتمكن من تخصيص ميزانية المصروفات والادخار والاستثمار بسهولة.</p>
+            </div>
+
+            <div id="generalDonutContainer" class="donut-layout">
+              <div class="donut-svg-wrap" id="generalDonutSvgWrap"></div>
+              <div class="category-breakdown" id="generalBreakdownList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card transactions-card" aria-label="سجل حركات الوضع المالي العام">
+          <div class="card-header transactions-header">
+            <div>
+              <h2>سجل حركات الوضع المالي العام</h2>
+              <p class="card-subtitle" id="generalHistorySummary">جميع الإضافات والخصومات والمرتجعات</p>
+            </div>
+            <div class="transactions-filters">
+              <select id="filterGeneralTypeSelect" aria-label="تصفية حركات الوضع العام">
+                <option value="all">كل الحركات</option>
+                <option value="fund">إضافة للرئيسية</option>
+                <option value="to_budget">تحويل لميزانية المصاريف</option>
+                <option value="from_budget">إرجاع من ميزانية المصاريف</option>
+                <option value="to_investment">تحويل للاستثمار والادخار</option>
+                <option value="from_investment">عائد مسحوب من الاستثمار</option>
+                <option value="pay_debt">سداد دين خارجي</option>
+                <option value="loan_received">استلام نقدي من دين</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="generalTransactionsList" class="transactions-list"></div>
+        </section>
+      </div>
+
+      <!-- عرض الديون الخارجية -->
+      <div id="debtsView" class="view-section hidden">
+        <section class="summary-grid" aria-label="ملخص الديون الخارجية">
+          <article class="kpi-card kpi-debt-impact">
+            <div class="kpi-header">
+              <span class="kpi-label">إجمالي الديون المتبقية</span>
+              <span class="kpi-badge" id="debtsActiveCountBadge">0 دين نشط</span>
+            </div>
+            <div class="kpi-value" id="debtsRemainingTotalValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="debtsNetImpactSub">تُخصم من صافي الوضع المالي العام</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">إجمالي ما تم سداده</span>
+              <span class="kpi-badge" id="debtsProgressBadge">0% مسدد</span>
+            </div>
+            <div class="kpi-value" id="debtsPaidTotalValue">0 <span class="currency-unit">ج.م</span></div>
+            <div class="kpi-sub" id="debtsOriginalTotalSub">من أصل 0 ج.م إجمالي الديون</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">أعلى قسم ديوناً</span>
+              <span class="kpi-icon-dot" id="topDebtCatDot"></span>
+            </div>
+            <div class="kpi-value kpi-value-sm" id="topDebtCatName">لا توجد ديون مسجلة</div>
+            <div class="kpi-sub" id="topDebtCatDetail">سجّل ديونك الخارجية لمتابعة سدادها</div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <!-- نموذج إضافة دين أو سداد دين -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>إدارة الديون الخارجية</h2>
+                <p class="card-subtitle">سجّل ديناً جديداً أو قم بسداد دفعة من دين قائم</p>
+              </div>
+            </div>
+
+            <div class="op-toggle" role="group" aria-label="نوع عملية الدين">
+              <button type="button" class="op-btn deposit debt-op-btn active" data-debt-op="new" aria-pressed="true">
+                <span>＋</span> إضافة دين جديد
+              </button>
+              <button type="button" class="op-btn withdraw debt-op-btn" data-debt-op="pay" aria-pressed="false">
+                <span>💸</span> سداد دين
+              </button>
+            </div>
+
+            <!-- نموذج دين جديد -->
+            <form id="newDebtForm" novalidate>
+              <div class="field-group">
+                <label for="debtTitleInput" class="field-label">اسم الدين / الجهة الدائنة</label>
+                <input type="text" id="debtTitleInput" maxlength="45" placeholder="مثلاً: قسط السيارة، سلفة أحمد، قرض..." required />
+              </div>
+
+              <div class="amount-box">
+                <label for="debtAmountInput" class="field-label">مبلغ الدين الإجمالي</label>
+                <div class="amount-input-wrap">
+                  <input
+                    type="number"
+                    id="debtAmountInput"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0"
+                    required
+                    autocomplete="off"
+                  />
+                  <span class="amount-currency" id="debtFormCurrencyLabel">ج.م</span>
+                </div>
+              </div>
+
+              <div class="categories-box">
+                <div class="categories-header">
+                  <span class="field-label">قسم الدين</span>
+                  <button type="button" id="manageDebtCategoriesBtn" class="text-link">إدارة / حذف الأقسام</button>
+                </div>
+                <div id="debtCategoryGrid" class="category-grid" role="radiogroup" aria-label="اختيار قسم الدين"></div>
+              </div>
+
+              <div class="extra-fields-row">
+                <div class="field-group">
+                  <label for="debtDateInput" class="field-label">تاريخ الدين</label>
+                  <input type="date" id="debtDateInput" required />
+                </div>
+                <div class="field-group">
+                  <label for="debtDueDateInput" class="field-label">تاريخ الاستحقاق (اختياري)</label>
+                  <input type="date" id="debtDueDateInput" />
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-top: 12px;">
+                <label for="debtNoteInput" class="field-label">ملاحظات وتفاصيل (اختياري)</label>
+                <input type="text" id="debtNoteInput" maxlength="120" placeholder="مثلاً: عدد الأقساط، شروط السداد..." />
+              </div>
+
+              <div class="link-expense-box">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="debtAddToMainCheck" />
+                  <span>إضافة مبلغ الدين إلى الميزانية الرئيسية (استلام نقدي)</span>
+                </label>
+              </div>
+
+              <p id="debtFormError" class="form-error hidden" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>تسجيل الدين</span>
+              </button>
+            </form>
+
+            <!-- نموذج سداد دين -->
+            <form id="payDebtForm" class="hidden" novalidate>
+              <div class="field-group">
+                <label for="payDebtSelect" class="field-label">اختر الدين المراد سداده</label>
+                <select id="payDebtSelect" class="full-select" required></select>
+                <small class="field-hint" id="payDebtRemainingHint">المتبقي للسداد: 0 ج.م</small>
+              </div>
+
+              <div class="amount-box">
+                <div class="categories-header">
+                  <label for="payDebtAmountInput" class="field-label">مبلغ السداد</label>
+                  <button type="button" id="payFullDebtChipBtn" class="text-link">سداد المتبقي بالكامل</button>
+                </div>
+                <div class="amount-input-wrap">
+                  <input
+                    type="number"
+                    id="payDebtAmountInput"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0"
+                    required
+                    autocomplete="off"
+                  />
+                  <span class="amount-currency" id="payDebtCurrencyLabel">ج.م</span>
+                </div>
+              </div>
+
+              <div class="source-hint-box">
+                <span id="debtPaySourceHintText">سيُخصم السداد من الميزانية الرئيسية (المتاح: 0 ج.م)</span>
+                <button type="button" id="goToGeneralFromDebtBtn" class="text-link">تغذية الرئيسي</button>
+              </div>
+
+              <div class="extra-fields-row">
+                <div class="field-group">
+                  <label for="payDebtNoteInput" class="field-label">ملاحظة الدفعة (اختياري)</label>
+                  <input type="text" id="payDebtNoteInput" maxlength="80" placeholder="مثلاً: قسط شهر ديسمبر..." />
+                </div>
+                <div class="field-group field-date">
+                  <label for="payDebtDateInput" class="field-label">تاريخ السداد</label>
+                  <input type="date" id="payDebtDateInput" required />
+                </div>
+              </div>
+
+              <p id="payDebtFormError" class="form-error hidden" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 12px;">
+                <span>تأكيد سداد الدين</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- رسم بياني لتوزيع الديون -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>توزيع الديون حسب القسم</h2>
+                <p class="card-subtitle">نسبة كل قسم من إجمالي الديون المتبقية</p>
+              </div>
+            </div>
+
+            <div id="debtsChartEmpty" class="empty-state hidden">
+              <div class="empty-illustration" aria-hidden="true">🎉</div>
+              <h3>لا توجد ديون متبقية حالياً</h3>
+              <p>حساباتك خالية من الديون الخارجية المتبقية، أو يمكنك تسجيل أي التزام جديد من النموذج المجاور.</p>
+            </div>
+
+            <div id="debtsDonutContainer" class="donut-layout">
+              <div class="donut-svg-wrap" id="debtsDonutSvgWrap"></div>
+              <div class="category-breakdown" id="debtsBreakdownList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- قائمة الديون -->
+        <section class="card transactions-card" aria-label="سجل الديون الخارجية">
+          <div class="card-header transactions-header">
+            <div>
+              <h2>قائمة الديون الخارجية</h2>
+              <p class="card-subtitle" id="debtsListSummary">اضغط على أي دين لعرض تفاصيله وسجل دفعاته</p>
+            </div>
+            <div class="transactions-filters">
+              <select id="filterDebtCategorySelect" aria-label="تصفية الديون حسب القسم">
+                <option value="all">كل الأقسام</option>
+              </select>
+              <select id="filterDebtStatusSelect" aria-label="تصفية الديون حسب الحالة">
+                <option value="all">كل الحالات</option>
+                <option value="active">نشطة (متبقي عليها)</option>
+                <option value="paid">مسددة بالكامل</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="debtsList" class="transactions-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- نافذة إضافة / تعديل وعاء ادخار أو استثمار -->
+  <div id="potModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="potModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="potModalTitle">إضافة وعاء ادخار أو استثمار</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="potModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="potForm">
+        <div class="field-group">
+          <label for="potNameInput" class="field-label">اسم الوعاء</label>
+          <input type="text" id="potNameInput" maxlength="32" placeholder="مثلاً: شراء ذهب، صندوق السفر، شهادة بنكية..." required />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">النوع</span>
+          <div class="pot-kind-toggle" role="group" aria-label="نوع الوعاء">
+            <button type="button" class="kind-btn active" data-kind="savings" aria-pressed="true">🏦 ادخار</button>
+            <button type="button" class="kind-btn" data-kind="investment" aria-pressed="false">📈 استثمار</button>
+          </div>
+        </div>
+
+        <div class="extra-fields-row">
+          <div class="field-group">
+            <label for="potGoalInput" class="field-label">الهدف المالي اختياري (<span class="modal-currency-unit">ج.م</span>)</label>
+            <input type="number" id="potGoalInput" min="0" step="1" placeholder="مثلاً: 50000" />
+          </div>
+          <div class="field-group" id="potInitialBalanceGroup">
+            <label for="potInitialInput" class="field-label">رصيد مبدئي (<span class="modal-currency-unit">ج.م</span>)</label>
+            <input type="number" id="potInitialInput" min="0" step="0.01" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top: 12px;">
+          <span class="field-label">اختر أيقونة</span>
+          <div id="potIconPicker" class="icon-picker"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">اختر لوناً</span>
+          <div id="potColorPicker" class="color-picker"></div>
+        </div>
+
+        <p id="potFormError" class="form-error hidden"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">حفظ الوعاء</button>
+          <button type="button" class="btn btn-soft" data-close-modal="potModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة قسم جديد -->
+  <div id="categoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle">إدارة وإضافة الأقسام</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="categoryModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="newCategoryForm">
+        <div class="field-group">
+          <label for="newCatNameInput" class="field-label">اسم القسم</label>
+          <input type="text" id="newCatNameInput" maxlength="25" placeholder="مثلاً: صيدلية، ملابس، هدايا..." required />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">اختر أيقونة</span>
+          <div id="iconPicker" class="icon-picker"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">اختر لوناً</span>
+          <div id="colorPicker" class="color-picker"></div>
+        </div>
+
+        <p id="categoryFormError" class="form-error hidden"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">حفظ القسم</button>
+          <button type="button" class="btn btn-soft" data-close-modal="categoryModal">إلغاء</button>
+        </div>
+      </form>
+
+      <div id="customCategoriesManager" class="custom-cats-section hidden">
+        <hr class="divider" />
+        <h4>الأقسام الحالية</h4>
+        <div id="customCategoriesList" class="custom-cats-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الميزانية والتنبيهات -->
+  <div id="budgetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle">الميزانية الشهرية والتنبيهات</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="budgetModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="budgetForm">
+        <div class="budget-source-summary">
+          <div>
+            <span>المتاح في الميزانية الرئيسية</span>
+            <strong id="budgetModalGeneralBalance">0 ج.م</strong>
+          </div>
+          <div>
+            <span>ميزانية الشهر الحالية</span>
+            <strong id="budgetModalCurrentBudget">0 ج.م</strong>
+          </div>
+        </div>
+
+        <div class="op-toggle" role="group" aria-label="نوع تعديل الميزانية">
+          <button type="button" class="op-btn deposit budget-op-btn active" data-budget-op="add" aria-pressed="true">
+            ＋ إضافة للميزانية (خصم من الرئيسي)
+          </button>
+          <button type="button" class="op-btn withdraw budget-op-btn" data-budget-op="return" aria-pressed="false">
+            ↩ إرجاع للرئيسي
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label for="monthlyBudgetInput" class="field-label" id="budgetDeltaLabel">المبلغ المراد إضافته للميزانية (<span class="modal-currency-unit">ج.م</span>)</label>
+          <input type="number" id="monthlyBudgetInput" min="0" step="0.01" placeholder="مثلاً: 5000" />
+          <small class="field-hint">اتركه فارغاً أو 0 إذا أردت تعديل نسبة التنبيه فقط.</small>
+        </div>
+
+        <div class="field-group">
+          <label for="alertThresholdRange" class="field-label">
+            نبهني عند الوصول إلى: <strong id="thresholdPercentValue">80%</strong> من الميزانية
+          </label>
+          <input type="range" id="alertThresholdRange" min="50" max="95" step="5" value="80" />
+          <div class="range-labels">
+            <span>50% (مبكر)</span>
+            <span>80% (موصى به)</span>
+            <span>95% (متأخر)</span>
+          </div>
+        </div>
+
+        <p id="budgetFormError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">تأكيد وحفظ</button>
+          <button type="button" class="btn btn-soft" data-close-modal="budgetModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إدارة البيانات المحلية -->
+  <div id="dataModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="dataModalTitle">البيانات والنسخ الاحتياطي</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="dataModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="data-modal-body">
+        <div class="privacy-notice">
+          <strong>خصوصيتك مضمونة ١٠٠٪</strong>
+          <p>كل المصاريف والأقسام والميزانية محفوظة في تخزين متصفحك المحلي (LocalStorage) على هذا الجهاز فقط.</p>
+        </div>
+
+        <div class="data-actions-grid">
+          <button type="button" id="exportJsonBtn" class="btn btn-soft btn-block">تصدير نسخة احتياطية (JSON)</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-soft btn-block">تصدير لملف إكسل (CSV)</button>
+          <label class="btn btn-soft btn-block file-upload-btn">
+            استيراد نسخة احتياطية (JSON)
+            <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+          </label>
+          <button type="button" id="openChangePinBtn" class="btn btn-soft btn-block">تغيير الرقم السري للتصفير</button>
+          <button type="button" id="clearAllDataBtn" class="btn btn-danger-soft btn-block">تصفير البرنامج بالكامل (برقم سري)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل المصروف -->
+  <div id="expenseDetailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="expenseDetailsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="expenseDetailsTitle">تفاصيل المصروف</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="expenseDetailsModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="expenseDetailsBody" class="details-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="detailEditExpenseBtn" class="btn btn-primary">تعديل المصروف</button>
+        <button type="button" id="detailDeleteExpenseBtn" class="btn btn-danger-soft">حذف المصروف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل الدين -->
+  <div id="debtDetailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="debtDetailsTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3 id="debtDetailsTitle">تفاصيل الدين</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="debtDetailsModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="debtDetailsBody" class="details-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="detailPayDebtBtn" class="btn btn-primary">سداد دفعة</button>
+        <button type="button" id="detailEditDebtAmountBtn" class="btn btn-soft">تعديل المبلغ</button>
+        <button type="button" id="detailDeleteDebtBtn" class="btn btn-danger-soft">حذف الدين</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل الإجمالي / المبلغ بالزيادة أو النقصان -->
+  <div id="adjustModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adjustModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="adjustModalTitle">تعديل إجمالي القسم</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="adjustModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="adjustForm" novalidate>
+        <div class="budget-source-summary">
+          <div>
+            <span id="adjustTargetLabel">القسم</span>
+            <strong id="adjustTargetName">—</strong>
+          </div>
+          <div>
+            <span id="adjustCurrentLabel">الإجمالي الحالي</span>
+            <strong id="adjustCurrentAmount">0 ج.م</strong>
+          </div>
+        </div>
+
+        <div class="gen-op-tabs" role="group" aria-label="طريقة التعديل">
+          <button type="button" class="gen-op-btn adjust-mode-btn active" data-adjust-mode="set" aria-pressed="true">
+            تحديد الإجمالي الجديد
+          </button>
+          <button type="button" class="gen-op-btn adjust-mode-btn" data-adjust-mode="increase" aria-pressed="false">
+            ＋ زيادة
+          </button>
+          <button type="button" class="gen-op-btn adjust-mode-btn" data-adjust-mode="decrease" aria-pressed="false">
+            − إنقاص / تراجع
+          </button>
+        </div>
+
+        <div class="amount-box">
+          <label for="adjustAmountInput" class="field-label" id="adjustInputLabel">الإجمالي الجديد</label>
+          <div class="amount-input-wrap">
+            <input
+              type="number"
+              id="adjustAmountInput"
+              inputmode="decimal"
+              step="0.01"
+              min="0"
+              placeholder="0"
+              required
+              autocomplete="off"
+            />
+            <span class="amount-currency" id="adjustCurrencyLabel">ج.م</span>
+          </div>
+        </div>
+
+        <div id="adjustPreviewBox" class="source-hint-box">
+          <span id="adjustPreviewText">أدخل المبلغ لمعاينة النتيجة</span>
+        </div>
+
+        <div id="adjustNoteGroup" class="field-group">
+          <label for="adjustNoteInput" class="field-label">سبب التعديل / المصروف (اختياري)</label>
+          <input type="text" id="adjustNoteInput" maxlength="80" placeholder="مثلاً: تصحيح مصروف، تراجع عن مبلغ..." />
+        </div>
+
+        <p id="adjustFormError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">تطبيق التعديل</button>
+          <button type="button" class="btn btn-soft" data-close-modal="adjustModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل عمليات القسم -->
+  <div id="categoryDetailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="categoryDetailsTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3 id="categoryDetailsTitle">عمليات القسم</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="categoryDetailsModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="categoryDetailsBody" class="details-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="catDetailAdjustBtn" class="btn btn-primary">تعديل الإجمالي (زيادة / نقص)</button>
+        <button type="button" class="btn btn-soft" data-close-modal="categoryDetailsModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تصفير البرنامج برقم سري -->
+  <div id="resetPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetPinModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="resetPinModalTitle">تصفير البرنامج والرقم السري</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="resetPinModal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="op-toggle" role="group" aria-label="اختيار إجراء الأمان">
+        <button type="button" class="op-btn withdraw reset-pin-tab active" data-pin-tab="reset" aria-pressed="true">
+          🔒 تصفير البرنامج
+        </button>
+        <button type="button" class="op-btn deposit reset-pin-tab" data-pin-tab="change" aria-pressed="false">
+          🔑 تغيير الرقم السري
+        </button>
+      </div>
+
+      <!-- نموذج تأكيد التصفير بالرقم السري -->
+      <form id="resetConfirmForm" novalidate>
+        <div class="alert-banner danger" style="margin-bottom: 14px; padding: 12px 14px;">
+          <div class="alert-banner-content">
+            <div class="alert-icon" aria-hidden="true">⚠️</div>
+            <div>
+              <strong>تحذير: إجراء نهائي</strong>
+              <p>سيتم مسح جميع المصروفات، الوضع المالي العام، المدخرات والاستثمارات، الديون الخارجية، والميزانيات وإرجاع البرنامج للحالة الافتراضية.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="defaultPinHint" class="privacy-notice" style="margin-bottom: 12px;">
+          <strong>الرقم السري الافتراضي: 1234</strong>
+          <p>يمكنك تغييره لرقمك الخاص من تبويب «تغيير الرقم السري» بالأعلى.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="resetPinInput" class="field-label">أدخل الرقم السري لتأكيد التصفير</label>
+          <input
+            type="password"
+            id="resetPinInput"
+            inputmode="numeric"
+            maxlength="20"
+            placeholder="أدخل الرقم السري..."
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <p id="resetPinError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-danger-soft" style="border-color: var(--danger);">تأكيد التصفير ومسح الكل</button>
+          <button type="button" class="btn btn-soft" data-close-modal="resetPinModal">إلغاء</button>
+        </div>
+      </form>
+
+      <!-- نموذج تغيير الرقم السري -->
+      <form id="changePinForm" class="hidden" novalidate>
+        <div class="field-group">
+          <label for="currentPinInput" class="field-label">الرقم السري الحالي</label>
+          <input
+            type="password"
+            id="currentPinInput"
+            inputmode="numeric"
+            maxlength="20"
+            placeholder="الافتراضي: 1234"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="newPinInput" class="field-label">الرقم السري الجديد (4 أرقام أو أحرف على الأقل)</label>
+          <input
+            type="password"
+            id="newPinInput"
+            inputmode="numeric"
+            maxlength="20"
+            placeholder="أدخل الرقم السري الجديد..."
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="confirmNewPinInput" class="field-label">تأكيد الرقم السري الجديد</label>
+          <input
+            type="password"
+            id="confirmNewPinInput"
+            inputmode="numeric"
+            maxlength="20"
+            placeholder="أعد كتابة الرقم السري الجديد..."
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <p id="changePinError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">حفظ الرقم السري</button>
+          <button type="button" class="btn btn-soft" data-close-modal="resetPinModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script defer src="js/storage.js?v=5"></script>
+  <script defer src="js/charts.js?v=5"></script>
+  <script defer src="js/app.js?v=5"></script>
+</body>
+</html>
