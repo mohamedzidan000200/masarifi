@@ -37,7 +37,7 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   build-ios-ipa:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
             -target Masarifi \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            CONFIGURATION_BUILD_DIR="$PWD/build-out" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -62,7 +62,7 @@ jobs:
         working-directory: ios
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/Masarifi.app Payload/
+          cp -R build-out/Masarifi.app Payload/
           zip -qry Masarifi-unsigned.ipa Payload
 
       - name: Upload iOS IPA artifact
